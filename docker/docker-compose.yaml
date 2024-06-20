@@ -1,28 +1,31 @@
 version: '3.8'
 
-name: firstProjectDb
 services:
 
         db:
             container_name: Database
-            image: postgres:latest
-            restart: always
+            image: postgres
+            restart: unless-stopped
             environment:
-                # POSTGRES_USER: postgres
-                POSTGRES_PASSWORD: root
+                POSTGRES_USER: ${POSTGRES_USER}
+                POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
             volumes:
-                - ./postgres_data:/var/lib/postgresql/data
+                - postgres_data:/var/lib/postgresql/data
             ports:
                 - "5432:5432"
                 
         pgadmin:
             container_name: pgadmin
-            image: dpage/pgadmin4:latest
-            restart: always
+            image: dpage/pgadmin4
+            restart: unless-stopped
             environment:
-                PGADMIN_DEFAULT_EMAIL: admin@admin.com
-                PGADMIN_DEFAULT_PASSWORD: root
+                PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+                PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
             volumes:
-                - ./pgadmin_data:/var/lib/pgadmin
+                - pgadmin_data:/var/lib/pgadmin
             ports:
                  - "5050:80"
+
+volumes:
+    postgres_data:
+    pgadmin_data:

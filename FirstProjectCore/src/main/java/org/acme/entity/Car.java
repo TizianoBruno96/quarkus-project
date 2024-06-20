@@ -20,7 +20,7 @@ public class Car extends PanacheEntity {
     
     @Column(name = "brand", nullable = false)
     protected String brand;
-    
+
 
     /**
      * The name of the car.
